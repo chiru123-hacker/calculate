@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Pookie Calculator 💖</title>
+   <style>
+      body {
+         background-color: #ffe6f2;
+         font-family: Arial, sans-serif;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 100vh;
+      }
+
+      .calc {
+         background: white;
+         padding: 20px;
+         border-radius: 20px;
+         box-shadow: 0 0 15px pink;
+         text-align: center;
+      }
+
+      h2 {
+         color: #ff66b2;
+      }
+
+      input[type="text"] {
+         width: 200px;
+         height: 40px;
+         font-size: 20px;
+         text-align: right;
+         margin-bottom: 10px;
+         border: 2px solid #ffb6c1;
+         border-radius: 10px;
+         background-color: #fff0f5;
+         color: #ff66b2;
+      }
+
+      input[type="button"] {
+         width: 45px;
+         height: 45px;
+         margin: 5px;
+         border: none;
+         border-radius: 10px;
+         background-color: #ffcce0;
+         font-size: 18px;
+         color: #ff3385;
+         cursor: pointer;
+      }
+
+      input[type="button"]:hover {
+         background-color: #ff99cc;
+         color: white;
+      }
+
+      .equal {
+         background-color: #ff66b2;
+         color: white;
+      }
+
+      .clear {
+         background-color: #ff3366;
+         color: white;
+      }
+   </style>
+
+   <script>
+      let val = "";
+
+      function num(n) {
+         document.getElementById("t1").value += n;
+      }
+
+      function op(o) {
+         val += document.getElementById("t1").value + o;
+         document.getElementById("t1").value = "";
+      }
+
+      function eq() {
+         val += document.getElementById("t1").value;
+         document.getElementById("t1").value = eval(val);
+         val = "";
+      }
+
+      function clr() {
+         val = "";
+         document.getElementById("t1").value = "";
+      }
+   </script>
+</head>
+
+<body>
+   <div class="calc">
+      <h2>Pookie Calculator 💕</h2>
+      <input type="text" id="t1" readonly><br>
+
+      <div>
+         <input type="button" value="7" onclick="num(7)">
+         <input type="button" value="8" onclick="num(8)">
+         <input type="button" value="9" onclick="num(9)">
+         <input type="button" value="+" onclick="op('+')">
+      </div>
+
+      <div>
+         <input type="button" value="4" onclick="num(4)">
+         <input type="button" value="5" onclick="num(5)">
+         <input type="button" value="6" onclick="num(6)">
+         <input type="button" value="-" onclick="op('-')">
+      </div>
+
+      <div>
+         <input type="button" value="1" onclick="num(1)">
+         <input type="button" value="2" onclick="num(2)">
+         <input type="button" value="3" onclick="num(3)">
+         <input type="button" value="*" onclick="op('*')">
+      </div>
+
+      <div>
+         <input type="button" value="0" onclick="num(0)">
+         <input type="button" class="clear" value="C" onclick="clr()">
+         <input type="button" class="equal" value="=" onclick="eq()">
+         <input type="button" value="/" onclick="op('/')">
+      </div>
+   </div>
+</body>
+</html>
